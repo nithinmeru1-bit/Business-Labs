@@ -1,0 +1,11 @@
+Meeting A: Website improvements
+
+Client: We need improved search and better filters on the website. Customers should find products faster, especially on mobile.
+
+Consultant: Do you know what is currently broken in the search experience?
+
+Client: It is not always obvious what people can filter by, and the mobile layout is difficult to use.
+
+Consultant: Are there any AI features in scope?
+
+Client: We might want AI-based search later, but first we need the basics working.

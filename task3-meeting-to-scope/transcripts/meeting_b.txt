@@ -1,0 +1,11 @@
+Meeting B: E-commerce workflow
+
+Client: We need checkout changes, order notifications, and a payment integration.
+
+Consultant: Do you have an existing provider in mind?
+
+Client: We are evaluating a payment gateway and want to know whether the current product supports it.
+
+Consultant: Are there any external dependencies?
+
+Client: There are external checks and notification flows, plus an integration requirement for order updates.

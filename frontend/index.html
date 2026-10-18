@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Tech Consultant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark">AI</div>
+        <div>
+          <p class="eyebrow">Operations Suite</p>
+          <h1>AI Tech Consultant</h1>
+        </div>
+      </div>
+      <button id="refresh-all" class="secondary-button">Reset demo</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Knowledge Brain</h2>
+        </div>
+        <form id="knowledge-form" class="stacked-form">
+          <label for="knowledge-question">Customer question</label>
+          <textarea id="knowledge-question" rows="4" placeholder="How do I update my website logo?">How do I update my website logo?</textarea>
+          <button type="submit">Ask Knowledge Base</button>
+        </form>
+        <div id="knowledge-result" class="result-box hidden"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Inbox Agent</h2>
+        </div>
+        <form id="classify-form" class="stacked-form">
+          <label for="email-subject">Subject</label>
+          <input id="email-subject" type="text" value="How do I update my logo?" />
+          <label for="email-body">Message</label>
+          <textarea id="email-body" rows="5" placeholder="Describe the customer issue and ask for help.">Hi, how do I update my website logo in the admin area? Please let me know.</textarea>
+          <button type="submit">Classify email</button>
+        </form>
+        <div id="classify-result" class="result-box hidden"></div>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-header">
+          <h2>Meeting-to-Scope</h2>
+        </div>
+        <form id="scope-form" class="stacked-form">
+          <label for="scope-transcript">Transcript</label>
+          <textarea id="scope-transcript" rows="6" placeholder="Paste the meeting transcript.">The client wants improved search, filters, and a better mobile experience. They want customers to find products more quickly and may add AI-based search later.</textarea>
+          <button type="submit">Build scope</button>
+        </form>
+        <div id="scope-result" class="result-box hidden"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI Tech Consultant favicon">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#315efb"/>
+      <stop offset="100%" stop-color="#5f8cff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <path d="M20 43V19h8.5l7.5 11.5L43.5 19H52v24h-8V31.7L40 37.5h-2.5L28 31.7V43z" fill="white"/>
+</svg>

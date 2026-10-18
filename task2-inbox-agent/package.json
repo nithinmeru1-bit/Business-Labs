@@ -1,0 +1,13 @@
+{
+  "name": "task2-inbox-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npx tsc --noEmit",
+    "test": "node --test dist/tests/**/*.test.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2"
+  }
+}

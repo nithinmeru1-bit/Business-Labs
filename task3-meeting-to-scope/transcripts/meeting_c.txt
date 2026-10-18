@@ -1,0 +1,11 @@
+Meeting C: Follow-up and change requests
+
+Client: We need to add a new search filter and push the launch date out by two weeks.
+
+Consultant: What else changed from the original baseline scope?
+
+Client: We are removing the AI feature for now and replacing it with a simpler mobile search improvement.
+
+Consultant: Is anything outside scope still needed?
+
+Client: We may need an additional custom reporting view, but that depends on budget approval.
