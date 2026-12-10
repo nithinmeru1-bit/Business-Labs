@@ -1,6 +1,49 @@
 {
-  "buildCommand": "python -m compileall -q main.py task1-knowledge-brain task2-inbox-agent task3-meeting-to-scope",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "fastapi"
+    },
+    "task1-knowledge-brain": {
+      "root": "task1-knowledge-brain",
+      "framework": "fastapi"
+    },
+    "task3-meeting-to-scope": {
+      "root": "task3-meeting-to-scope",
+      "runtime": "python"
+    }
+  },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/main.py" }
+    {
+      "source": "/knowledge",
+      "destination": {
+        "service": "task1-knowledge-brain"
+      }
+    },
+    {
+      "source": "/knowledge/(.*)",
+      "destination": {
+        "service": "task1-knowledge-brain"
+      }
+    },
+    {
+      "source": "/scope",
+      "destination": {
+        "service": "task3-meeting-to-scope"
+      }
+    },
+    {
+      "source": "/scope/(.*)",
+      "destination": {
+        "service": "task3-meeting-to-scope"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
   ]
 }

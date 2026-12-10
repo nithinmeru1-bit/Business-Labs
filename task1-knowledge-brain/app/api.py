@@ -1,15 +1,14 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
+from fastapi import Body, FastAPI, HTTPException
 
-from .models import QueryRequest, QueryResponse
 from .knowledge_service import get_knowledge_answer
+from .models import QueryRequest, QueryResponse
 
 app = FastAPI(title="Knowledge Brain API")
 
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok"}
+    return {"status": "ok", "service": "task1-knowledge-brain"}
 
 
 @app.post("/query", response_model=QueryResponse)
@@ -19,13 +18,14 @@ def query(request: QueryRequest) -> QueryResponse:
         answer=result["answer"],
         status=result["status"],
         confidence=result["confidence"],
-        sources=[
-            {
-                "title": source["title"],
-                "url": source["url"],
-                "relevance": source["relevance"],
-            }
-            for source in result["sources"]
-        ],
+        sources=result["sources"],
         needs_human=result["needs_human"],
     )
+
+
+@app.post("/knowledge")
+def knowledge(payload: dict = Body(...)) -> dict:
+    question = payload.get("question") if isinstance(payload, dict) else None
+    if not isinstance(question, str) or not question.strip():
+        raise HTTPException(status_code=400, detail="Question is required.")
+    return get_knowledge_answer(question.strip())

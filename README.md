@@ -1,81 +1,34 @@
-<<<<<<< HEAD
 # Business-Labs
-The goal is to build a complete AI Tech Consultant that helps a software or service business handle customer questions, respond to emails, and turn client meetings into clear scopes of work, estimates, and proposals.
-=======
-# AI Tech Consultant
 
-This repository implements a practical three-part AI consulting workflow for a software business: a shared knowledge system, a customer inbox assistant, and a meeting-to-scope proposal workflow.
+An AI Tech Consultant prototype for handling customer questions, drafting email responses, and turning meeting transcripts into clear project scopes.
 
-## Overview
+## Services
 
-- Task 1: Knowledge Brain
-  - Crawls and indexes Help Center articles
-  - Answers grounded questions with citations
-  - Escalates unclear questions to a human reviewer
-- Task 2: Inbox Agent
-  - Classifies customer emails
-  - Calls the Knowledge Brain API
-  - Drafts a response with evidence and approval workflow
-- Task 3: Meeting to Scope
-  - Parses transcripts into requirements
-  - Checks product capability through the Knowledge Brain
-  - Builds a scope, estimate, and proposal with approval gates
+- **Knowledge Brain** (`task1-knowledge-brain/`): returns support answers grounded in the local knowledge base.
+- **Inbox Agent** (`task2-inbox-agent/`): classifies customer emails and drafts replies.
+- **Meeting-to-Scope** (`task3-meeting-to-scope/`): extracts requirements and builds a feasibility-oriented scope.
+- **Web app** (`main.py` and `frontend/`): provides the browser UI and inbox API.
 
-## Repository layout
+## Run locally
 
-- task1-knowledge-brain/
-- task2-inbox-agent/
-- task3-meeting-to-scope/
-- README.md
-- DESIGN.md
-- EVALS.md
-- AI_LOG.md
-- run_demo.py
-
-## Prerequisites
-
-- Python 3.11+
-- Node.js 18+
-- Git
-- An API key for Anthropic or another compatible model provider if you connect the demo to live LLM calls
-
-## Install dependencies
+Requires Python 3.11+.
 
 ```bash
-cd ai-tech-consultant
 python -m venv .venv
-. .venv/bin/activate  # Windows: .venv\Scripts\activate
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
 pip install -r requirements.txt
+python -m uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
-For the TypeScript task:
+Open `http://localhost:8000`. Check `http://localhost:8000/health` for the health endpoint.
 
-```bash
-cd task2-inbox-agent
-npm install
-```
+## API
 
-## Start the demo
+- `GET /health`
+- `POST /knowledge` — `{"question": "How do I update my logo?"}`
+- `POST /classify` — `{"email": {"subject": "...", "body": "..."}}`
+- `POST /scope` — `{"transcript": "..."}`
 
-```bash
-cd ai-tech-consultant
-python run_demo.py
-```
+## Vercel deployment
 
-The demo prints a lightweight end-to-end flow across all three tasks using local sample data and APIs.
-
-## Open the web frontend
-
-The project also includes a lightweight browser UI served by the same FastAPI app:
-
-```bash
-cd ai-tech-consultant
-py -m uvicorn main:app --host 0.0.0.0 --port 8000
-```
-
-Then open http://localhost:8000 in your browser.
-
-## Notes
-
-This is a project scaffold and work-in-progress implementation designed to satisfy the capstone brief. It prioritizes architecture clarity, reproducible evaluation samples, and a working demonstration path over a production-grade deployment.
->>>>>>> bb7252c (Initial commit: AI Tech Consultant project)
+Connect this repository to Vercel and set the project root to the repository root. `vercel.json` configures three services: the root FastAPI app, the Knowledge Brain API, and the Meeting-to-Scope API. Rewrites send `/knowledge` and `/scope` requests to their respective services and route the remaining paths to the root app. Vercel will redeploy when changes are pushed to the configured production branch.
