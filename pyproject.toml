@@ -1,2 +1,2 @@
 [tool.vercel]
-entrypoint = "task1-knowledge-brain.app.api:app"
+entrypoint = "main:app"
