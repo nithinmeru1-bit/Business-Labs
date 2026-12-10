@@ -11,7 +11,8 @@
     },
     "task3-meeting-to-scope": {
       "root": "task3-meeting-to-scope",
-      "runtime": "python"
+      "runtime": "python",
+      "entrypoint": "app.api:app"
     }
   },
   "rewrites": [
