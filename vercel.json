@@ -1,50 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "app": {
-      "root": ".",
-      "framework": "fastapi"
-    },
-    "task1-knowledge-brain": {
-      "root": "task1-knowledge-brain",
-      "framework": "fastapi"
-    },
-    "task3-meeting-to-scope": {
-      "root": "task3-meeting-to-scope",
-      "runtime": "python",
-      "entrypoint": "app.api:app"
-    }
-  },
   "rewrites": [
     {
-      "source": "/knowledge",
-      "destination": {
-        "service": "task1-knowledge-brain"
-      }
-    },
-    {
-      "source": "/knowledge/(.*)",
-      "destination": {
-        "service": "task1-knowledge-brain"
-      }
-    },
-    {
-      "source": "/scope",
-      "destination": {
-        "service": "task3-meeting-to-scope"
-      }
-    },
-    {
-      "source": "/scope/(.*)",
-      "destination": {
-        "service": "task3-meeting-to-scope"
-      }
-    },
-    {
       "source": "/(.*)",
-      "destination": {
-        "service": "app"
-      }
+      "destination": "/main.py"
     }
   ]
 }
