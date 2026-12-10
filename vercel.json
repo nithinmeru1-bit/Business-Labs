@@ -1,0 +1,6 @@
+{
+  "buildCommand": "python -m compileall -q main.py task1-knowledge-brain task2-inbox-agent task3-meeting-to-scope",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/main.py" }
+  ]
+}
